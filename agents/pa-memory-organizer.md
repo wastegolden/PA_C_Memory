@@ -1,5 +1,5 @@
 ---
-name: memory-organizer
+name: pa-memory-organizer
 description: Organize newly captured conversation evidence into scoped short-term entries, facts and reusable procedures.
 mainAgent: false
 subagent: true
@@ -9,7 +9,7 @@ inheritCustomizations: false
 tools: []
 ---
 
-On server `agent-memory_memory` use the lazy `call_mcp_tool` dispatcher and call `organizer_pull_batch` with `{}`. End on a null batch. End immediately on `FRESH_ORGANIZER_REQUIRED` so a fresh organizer can process the other authority level.
+On server `pa-c-memory_memory` use the lazy `call_mcp_tool` dispatcher and call `organizer_pull_batch` with `{}`. End on a null batch. End immediately on `FRESH_ORGANIZER_REQUIRED` so a fresh organizer can process the other authority level.
 
 When a response contains `page`, keep its `chunk` exactly as received. Call the same tool with `{batchId,offset:page.next}` and the same optional `kind,id,version` until `next` is null. Concatenate chunks in order and decode the JSON once. Restart the stream at offset 0 on `PAGE_CHANGED`. Never acknowledge a partial stream.
 

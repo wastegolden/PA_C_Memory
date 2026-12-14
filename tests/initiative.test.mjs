@@ -1014,7 +1014,7 @@ test('only distinct opened owner runs can raise an outcome conflict, and replay 
   assert.deepEqual(question.evidence[0].reports.map(r=>[r.status,r.failedStep]),[['failed',1],['ok',null]])
   assert.doesNotMatch(JSON.stringify(question),/private text|first|second/)
   assert.equal(settleWakeCue(env,cueId,question.suggestedOutcome).status,'OK')
-  const transcriptPath = join(env.MEMORY_DATA_DIR,'review-turn.jsonl')
+  const transcriptPath = join(env.PA_MEMORY_DATA_DIR,'review-turn.jsonl')
   writeFileSync(transcriptPath,[
     {type:'USER_INPUT',source:'USER_EXPLICIT',content:'PA_WAKE 0123456789abcdef0123456789abcdef — call pa_read'},
     {type:'PLANNER_RESPONSE',source:'MODEL',content:'（静默核查完成）'},

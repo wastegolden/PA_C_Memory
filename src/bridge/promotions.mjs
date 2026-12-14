@@ -43,7 +43,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     const {values} = parseArgs({options: {...bridgeOptions,purpose:{type:'string'}}})
     process.stdout.write(JSON.stringify(exportPromotions(values)) + '\n')
   } catch (error) {
-    process.stderr.write('agent-memory promotions: snapshot unavailable\n')
+    process.stderr.write('pa-c-memory promotions: snapshot unavailable\n')
     process.exitCode = 1
   }
 }

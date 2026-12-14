@@ -67,7 +67,7 @@ try {
 } catch (error) {
   const message = /^(Specify one|--|Invalid --purpose|Open the memory database)/.test(error.message) ? error.message :
     error.code?.startsWith('ERR_PARSE_ARGS') ? 'Check --scope, --workspace and --since-outcome-id' : 'Export unavailable'
-  process.stderr.write('agent-memory export: ' + message + '\n')
+  process.stderr.write('pa-c-memory export: ' + message + '\n')
   process.exitCode = 1
 } finally {
   db?.close()

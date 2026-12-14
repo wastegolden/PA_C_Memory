@@ -53,7 +53,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     const result = registerTaskSession({...values, conversationId: values['conversation-id']})
     process.stdout.write(JSON.stringify(result) + '\n')
   } catch (error) {
-    process.stderr.write('agent-memory register-task-session: ' + error.message + '\n')
+    process.stderr.write('pa-c-memory register-task-session: ' + error.message + '\n')
     process.exitCode = 1
   }
 }

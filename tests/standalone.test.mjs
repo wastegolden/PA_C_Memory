@@ -6,7 +6,7 @@ import { join } from 'node:path'
 import test from 'node:test'
 
 test('installed production entries start without core, package.json, npm or third-party imports', t => {
-  const install = mkdtempSync(join(tmpdir(), 'agent-memory-install-test-'))
+  const install = mkdtempSync(join(tmpdir(), 'pa-c-memory-install-test-'))
   t.after(() => rmSync(install, { recursive: true, force: true }))
   for (const dir of ['storage', 'retrieval', 'organizer', 'antigravity', 'bridge']) {
     cpSync(new URL('../src/' + dir, import.meta.url), join(install, 'src', dir), { recursive: true })
@@ -19,7 +19,7 @@ test('installed production entries start without core, package.json, npm or thir
       return next(s, c);
     }});`
   const env = { ...process.env, NODE_OPTIONS: '', MEMORY_MODE: 'subagent',
-    MEMORY_DATA_DIR: join(install, 'data'), MEMORY_SCOPE: 'standalone', MEMORY_CAPACITY: '18' }
+    PA_MEMORY_DATA_DIR: join(install, 'data'), MEMORY_SCOPE: 'standalone', MEMORY_CAPACITY: '18' }
   const run = (file, input, overrides = {}, ...args) => {
     const result = spawnSync(process.execPath,
       ['--import', 'data:text/javascript,' + encodeURIComponent(guard), join(install, 'src', file), ...args],

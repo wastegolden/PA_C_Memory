@@ -2,7 +2,13 @@
 
 这是 Personal Agent 的记忆组件，仓库名为 `PA_C_Memory`。本线维护与 Core 的联动，包括空闲复查、信念修订和跨任务核查。固定环境请使用 [Agent Memory](https://github.com/wastegolden/Agent_Memory)。两条线从 `97fe3da` 分出，各自独立发布。
 
-插件 ID 仍为 `agent-memory`。同一宿主配置只加载一个版本。两条线使用相同的默认数据路径，分别运行时请为各自的 Hook、MCP 和整理器设置不同的绝对路径 `MEMORY_DATA_DIR`，避免共用写入中的数据库。
+从 0.4.0 起，插件 ID 为 `pa-c-memory`，MCP 服务为 `pa-c-memory_memory`，默认库在 `~/.pa-c-memory/memory.sqlite`。固定环境版保留 `agent-memory` 和 `~/.agent-memory`。
+
+**启动 PA 宿主前**，在启动 agy 的环境中设置 `MEMORY_ACTIVE_PLUGIN=pa-c-memory`。如果已经设置 `PA_MEMORY_PLUGIN_ROOT` 或 `PA_MEMORY_DATA_DIR`，可省略选择器。显式选择优先。没有这些设置时，仅固定环境版响应。无效 ID 会让两版都停止宿主采集和工具调用。单独运行的维护命令和 daemon 由各自的插件目录与数据路径决定。
+
+两版一起安装时，先把固定环境版更新到 0.3.1 或更高版本，或停用旧插件。旧版不识别选择器。切换版本请重启宿主并新开会话，以免旧转录被新库重新采集。
+
+从旧 PA 安装迁移时，请先停止写入并备份。PA 版不会自动迁移数据或沿用 `MEMORY_DATA_DIR`。需要历史记录时，按下文验证副本后，将 `PA_MEMORY_DATA_DIR` 和 Core 的 `--memory-data-dir` 指向 PA 专用目录。同步更新宿主的工具授权，逐项审查 `agent-memory_memory` 下的允许、询问和拒绝规则，再配置 `pa-c-memory_memory`。
 
 Antigravity CLI / App 的本地记忆插件。短期事项按 ID 读取，事实与程序按范围检索。Node.js 24+ 即可运行。
 
@@ -19,9 +25,9 @@ agy plugin install .
 agy plugin list --json
 ```
 
-0.3.0 使用 SQLite **v7**。首次可写打开会自动升级 v1～v6。只读入口遇到旧库会提示升级。旧版插件无法直接使用 v7。**默认整理模式改为 daemon**。尚未配置后台模型时，采集边界会保存在本机，等待消费者读取。需要延续旧行为时显式设置 `MEMORY_MODE=subagent`。
+0.4.0 沿用 SQLite **v7**。首次可写打开会自动升级 v1～v6。只读入口遇到旧库会提示升级。旧版插件无法直接使用 v7。**默认整理模式为 daemon**。尚未配置后台模型时，采集边界会保存在本机，等待消费者读取。需要延续旧行为时显式设置 `MEMORY_MODE=subagent`。
 
-1. 停止旧 daemon、Hook 和常驻 MCP 的写入。对 `MEMORY_DATA_DIR` 做一致备份，保留 WAL、`pending-stops`、`no-capture` 以及游标指向的原始转录。保留旧插件版本。
+1. 停止旧 daemon、Hook 和常驻 MCP 的写入。对旧数据目录做一致备份，保留 WAL、`pending-stops`、`no-capture` 以及游标指向的原始转录。保留旧插件版本。
 2. 先在隔离副本运行以下命令。`release` 为示例范围。范围名称可从数据库的 `SELECT DISTINCT scope FROM memory_queue` 和 `transcript_cursor` 查询。升级只需一次，回填按范围运行。
 3. 核对完整性、回执、游标、待处理数量与回填统计。正式切换时将 Hook、MCP 和 daemon 一起更新，使用相同数据目录，重启宿主。回滚时成套恢复备份和旧插件。
 
@@ -39,7 +45,7 @@ node experiments/replay.mjs --db ./copy/memory.sqlite
 
 | 变量 | 生效范围 |
 |---|---|
-| `MEMORY_DATA_DIR` | 绝对路径，默认 `~/.agent-memory`。所有入口共用。 |
+| `PA_MEMORY_DATA_DIR` | 绝对路径，默认 `~/.pa-c-memory`。所有入口共用。 |
 | `MEMORY_SCOPE` | 默认按工作区集合生成，无工作区时按会话隔离。固定值会让相同范围的会话共享记忆。 |
 | `MEMORY_CONTEXT` | 默认检索情境，例如 `staging`。单次搜索可指定 `context`。 |
 | `MEMORY_ROOT_CONVERSATION_ID` | 可信启动器提供的当前根会话 ID。只在与本次 ID 相同且无父会话、代理身份或禁止采集标记时生效。 |
@@ -82,7 +88,7 @@ agy
 
 ## 其他整理方式
 
-兼容模式 `MEMORY_MODE=subagent` 由宿主按需调用 `memory-organizer`。子代理按同一权限连续消费，遇到 `FRESH_ORGANIZER_REQUIRED` 由新的整理会话接手。
+兼容模式 `MEMORY_MODE=subagent` 由宿主按需调用 `pa-memory-organizer`。子代理按同一权限连续消费，遇到 `FRESH_ORGANIZER_REQUIRED` 由新的整理会话接手。
 
 后台消费时，在宿主和独立进程中设置 `MEMORY_MODE=daemon`。以下 PowerShell 示例使用本机 OpenAI 兼容端点，模型名和端口按本机服务配置。
 

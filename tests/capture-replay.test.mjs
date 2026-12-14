@@ -224,7 +224,7 @@ test('trusted root identity is available before a silent first Stop, never inher
   const {dir,env} = sandbox(t)
   const config = {...env,MEMORY_ROOT_CONVERSATION_ID:'root',MEMORY_SCOPE:scope}
   for (const [id,extra] of [['root',{}],['child',{parentConversationId:'root'}],
-    ['agent',{rootConversationId:'agent',agentName:'memory-organizer'}],['unconfirmed',{}]]) {
+    ['agent',{rootConversationId:'agent',agentName:'pa-memory-organizer'}],['unconfirmed',{}]]) {
     const path = join(dir,id+'.jsonl')
     writeFileSync(path,line('Input '+id,'2026-09-11T00:00:00Z'))
     for (const event of ['start','stop']) {

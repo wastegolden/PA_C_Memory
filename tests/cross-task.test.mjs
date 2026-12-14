@@ -185,7 +185,7 @@ test('overflow keeps a relevant older judgment without exposing scores or record
 test('Stop, empty organizer_commit, persistent owner MCP read and pre-ingestion withdrawal use one safety boundary',async t=>{
   const {env,db,identity,write,pull,submit,inspect}=setup(t,{MEMORY_MODE:'subagent'})
   write(earlier,fact('booklet'))
-  const transcriptPath=join(env.MEMORY_DATA_DIR,'work.jsonl')
+  const transcriptPath=join(env.PA_MEMORY_DATA_DIR,'work.jsonl')
   const user=text=>JSON.stringify({type:'USER_INPUT',source:'USER_EXPLICIT',status:'DONE',
     content:'<USER_REQUEST>'+text+'</USER_REQUEST>'})+'\n'
   const stop=async text=>{
@@ -199,7 +199,7 @@ test('Stop, empty organizer_commit, persistent owner MCP read and pre-ingestion 
   const client=stdioClient(t,[],env)
   await client.initialize()
   const root={'antigravity.google/conversation_id':'next','antigravity.google/root_conversation_id':'next'}
-  const organizer={...root,'antigravity.google/conversation_id':'org','antigravity.google/agent_name':'memory-organizer'}
+  const organizer={...root,'antigravity.google/conversation_id':'org','antigravity.google/agent_name':'pa-memory-organizer'}
   const {batch}=await client.call('organizer_pull_batch',{},organizer)
   assert.deepEqual(batch.events.map(r=>r.text),[later])
   assert.equal((await client.call('organizer_commit',{batchId:batch.batchId,proposalId:'owner-task',operations:[]},organizer)).status,'COMMITTED')

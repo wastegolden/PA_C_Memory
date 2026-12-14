@@ -191,14 +191,14 @@ function fakeAgy(t) {
     assert.equal(options.env.MEMORY_MODE,'daemon')
     assert.equal(options.env.MEMORY_ALLOW_CLOUD,undefined)
     assert.equal(options.env.MEMORY_SCOPE,undefined)
-    assert.match(readFileSync(join(options.cwd,'.agents','agents','memory-curator.md'),'utf8'),/subagent: false/)
+    assert.match(readFileSync(join(options.cwd,'.agents','agents','pa-memory-curator.md'),'utf8'),/subagent: false/)
     const resume=args.indexOf('--conversation')
     const id=resume<0?'thread-'+starts.length:args[resume+1]
     starts.push({id,dir:options.cwd,args})
     return spawn(process.execPath,['--input-type=module','-e',`
       import {createInterface} from 'node:readline'
       const conversation_id=process.argv[1]
-      console.log(JSON.stringify({event:'init',conversation_id,init:{agent:'memory-curator'}}))
+      console.log(JSON.stringify({event:'init',conversation_id,init:{agent:'pa-memory-curator'}}))
       let count=0
       for await(const line of createInterface({input:process.stdin})){
         const {event,message:{content}}=JSON.parse(line)

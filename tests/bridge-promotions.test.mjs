@@ -144,7 +144,7 @@ test('short-term promotion pointers authorize only their caller; registered task
     if (id === 'short-deploy') expected.promotedTo = {handle,...pointer}
     assert.deepEqual(item, expected)
   }
-  const organizer = (id, root) => meta(id,root,'memory-organizer')
+  const organizer = (id, root) => meta(id,root,'pa-memory-organizer')
   for (const who of [task,organizer('child','task'),organizer('task','foreground')]) {
     assert.equal((await call('organizer_pull_batch',{},who)).status, 'FORBIDDEN')
     assert.equal((await call('organizer_commit',{batchId:'b',proposalId:'p',operations:[]},who)).status, 'FORBIDDEN')

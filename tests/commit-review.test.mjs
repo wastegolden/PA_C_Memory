@@ -144,7 +144,7 @@ test('only the owner may change outward step markers, including a same-length re
 })
 
 test('v1 migration keeps the strongest current fact, appends linked history, and rebuilds search terms', t => {
-  const dir = mkdtempSync(join(tmpdir(),'agent-memory-v1-'))
+  const dir = mkdtempSync(join(tmpdir(),'pa-c-memory-v1-'))
   t.after(() => rmSync(dir,{recursive:true, force:true}))
   const file = join(dir,'memory.sqlite')
   const old = new DatabaseSync(file)

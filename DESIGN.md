@@ -1,4 +1,4 @@
-# Agent Memory 架构
+# PA Core Memory 架构
 
 ## 模块与数据流
 
@@ -21,7 +21,7 @@
 | `src/antigravity/` | Hook、stdio JSON-RPC 服务、会话登记与角色绑定。 |
 | `src/bridge/export.mjs` | 指定范围的只读程序、修订、执行回执及游标导出。 |
 | `plugin.json`、`hooks.json`、`mcp_config.json` | 宿主发现、事件订阅与服务命令。 |
-| `agents/memory-organizer.md`、`rules/AGENTS.md` | 兼容模式整理代理及主会话使用规范。 |
+| `agents/pa-memory-organizer.md`、`rules/AGENTS.md` | 兼容模式整理代理及主会话使用规范。 |
 | `tests/*.test.mjs`、`tests/helpers/` | 原生契约、SQLite 多进程、宿主协议、模型传输和独立安装目录测试。 |
 
 J2 基线中的正文使用文件保存，读取时可以修复索引，旧检索也会保存 selection。插件的正式写入与只读打开走独立的原生模块。运行时无需安装 Zod、Vitest 或模型 SDK。Zod 4.4.3 和 Vitest 4.1.8 仅在开发依赖中。
@@ -51,7 +51,7 @@ agy 的 `PreInvocation` 发布本会话活动。Stop 先保存原有采集边界
 
 更正和遗忘在同一事务中向 `memory_cutoffs` 写入来源编号。长期和短期记录按 ID 匹配，事实另按情境、规范化主体和键的摘要匹配。旧来源即使缺少时间戳、重新领取并套用新版号，仍会得到 `STALE_EVIDENCE`。daemon 只剔除能确定已被取代的操作，剩余操作重新走完整提交校验。新证据可正常修订。该机制无法识别改写了主体、键和 ID 的语义别名。
 
-专用 agy 后端需要固定范围与显式授权。`organizer_daemons` 的范围租约让多个工作会话共享一个串行消费者，自动启动的进程在空闲后退出。后台通过标准输入把授权视图交给临时工作区的 `memory-curator` 主角色。每轮只接受对应会话的成功结果，工具调用或异常输出使批次进入重试。子进程禁止本插件的采集和工具注册。主会话的检索仍通过 MCP 直读。
+专用 agy 后端需要固定范围与显式授权。`organizer_daemons` 的范围租约让多个工作会话共享一个串行消费者，自动启动的进程在空闲后退出。后台通过标准输入把授权视图交给临时工作区的 `pa-memory-curator` 主角色。每轮只接受对应会话的成功结果，工具调用或异常输出使批次进入重试。子进程禁止本插件的采集和工具注册。主会话的检索仍通过 MCP 直读。
 
 同一权限连续复用 `stream-json`。切换权限时关闭当前进程，返回原权限时用原会话 ID 恢复。每个上下文最多处理 16 批。失败后废弃相应上下文，进程重启只从持久队列和数据库恢复。回执、版本、权限和用途检查仍在本机执行。
 

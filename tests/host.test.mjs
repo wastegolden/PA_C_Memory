@@ -15,7 +15,7 @@ function meta(id, root = id, organizer = false) {
   return {
     'antigravity.google/conversation_id': id,
     'antigravity.google/root_conversation_id': root,
-    ...(organizer && { 'antigravity.google/agent_name': 'memory-organizer' }),
+    ...(organizer && { 'antigravity.google/agent_name': 'pa-memory-organizer' }),
   }
 }
 
@@ -34,7 +34,7 @@ test('plugin preloads reader tools, report_use and report_outcome; explicit hook
   const config = JSON.parse(readFileSync(new URL('../mcp_config.json', import.meta.url)))
   assert.deepEqual(Object.entries(config.mcpServers.memory.tools).filter(([, tool]) => tool.eager)
     .map(([name]) => name).sort(), [...mainTools, 'report_use', 'report_outcome'].sort())
-  const hooks = JSON.parse(readFileSync(new URL('../hooks.json', import.meta.url)))['agent-memory']
+  const hooks = JSON.parse(readFileSync(new URL('../hooks.json', import.meta.url)))['pa-c-memory']
   for (const [key, event] of Object.entries({SessionStart:'start', PreInvocation:'pre', Stop:'stop'}))
     assert.deepEqual(hooks[key].map(x => x.command), ['node ./src/antigravity/hook.mjs --event ' + event])
   const { dir, env } = sandbox(t)
@@ -446,7 +446,7 @@ test('organizer authenticates via host subagent descriptor when agent_name is ab
   mkdirSync(join(brain, org), { recursive: true })
   mkdirSync(join(brain, peer), { recursive: true })
   writeFileSync(join(subDir, org + '.json'), JSON.stringify({
-    conversationId: org, subagentDescriptor: { typeName: 'memory-organizer', role: 'Memory Organizer' },
+    conversationId: org, subagentDescriptor: { typeName: 'pa-memory-organizer', role: 'Memory Organizer' },
   }))
   writeFileSync(join(subDir, peer + '.json'), JSON.stringify({
     conversationId: peer, subagentDescriptor: { typeName: 'research', role: 'Researcher' },

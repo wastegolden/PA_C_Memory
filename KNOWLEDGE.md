@@ -25,7 +25,7 @@ if (saved.status === 'OK') {
 
 ## 4.4 经验假设凭据
 
-仅在可信本机进程显式设置 `PA_INITIATIVE=1`、`PA_KNOWLEDGE=1`、`PA_PATTERNS=1` 和 `MEMORY_SCOPE` 后使用。沿用 `MEMORY_DATA_DIR`、`MEMORY_RECIPIENT` 与可选 `MEMORY_CONTEXT`。不依赖同义归组、信念或提前建索引。以下两个接口均为同步调用。
+仅在可信本机进程显式设置 `PA_INITIATIVE=1`、`PA_KNOWLEDGE=1`、`PA_PATTERNS=1` 和 `MEMORY_SCOPE` 后使用。沿用 `PA_MEMORY_DATA_DIR`、`MEMORY_RECIPIENT` 与可选 `MEMORY_CONTEXT`。不依赖同义归组、信念或提前建索引。以下两个接口均为同步调用。
 
 ```js
 import {pinPattern, checkPattern} from './src/bridge/patterns.mjs'
@@ -133,7 +133,7 @@ db.close()
 
 ## 真实 Memory 的按需接口
 
-用可信本地进程设置 `PA_INITIATIVE=1`、`PA_KNOWLEDGE=1` 和明确的 `MEMORY_SCOPE`，沿用原有的 `MEMORY_DATA_DIR`、`MEMORY_RECIPIENT` 和可选 `MEMORY_CONTEXT`。需要程序判断时再开 `PA_BELIEFS=1`，按前台设置保持 `PA_BELIEF_INFLUENCE` 一致。不同范围、目的、情境和信念开关使用各自的索引。
+用可信本地进程设置 `PA_INITIATIVE=1`、`PA_KNOWLEDGE=1` 和明确的 `MEMORY_SCOPE`，沿用原有的 `PA_MEMORY_DATA_DIR`、`MEMORY_RECIPIENT` 和可选 `MEMORY_CONTEXT`。需要程序判断时再开 `PA_BELIEFS=1`，按前台设置保持 `PA_BELIEF_INFLUENCE` 一致。不同范围、目的、情境和信念开关使用各自的索引。
 
 ```js
 import { syncKnowledge, searchKnowledge } from './src/bridge/knowledge.mjs'

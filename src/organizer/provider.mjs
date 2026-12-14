@@ -30,7 +30,7 @@ export const cliArguments = (instructions,model) => [
 ]
 
 async function runCli(input,instructions,model,signal) {
-  const cwd = mkdtempSync(join(tmpdir(),'agent-memory-proposal-'))
+  const cwd = mkdtempSync(join(tmpdir(),'pa-c-memory-proposal-'))
   const env = Object.fromEntries(Object.entries(process.env).filter(([key]) =>
     /^(PATH|PATHEXT|SystemRoot|HOME|USERPROFILE|APPDATA|LOCALAPPDATA|TEMP|TMP|LANG|CLAUDE_CODE_OAUTH_TOKEN)$/i.test(key)))
   try {

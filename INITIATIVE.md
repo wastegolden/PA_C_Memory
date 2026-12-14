@@ -20,7 +20,7 @@
 
 空闲批次只比较已完成、可见的原始材料。新提交的同一范围、同一档案版本、同一依据指纹、相同被质疑原句和问题合并为一个待核项。每一份材料另留来源引用，重复提交不会给该问题提级。首份材料不可用时，最多回查最近 32 条其他引用。均不可用就不显示提示。按所选条目向前台提供有效疑问，不转交其他业务的原文。已存历史问题不自动迁移。
 
-在 Memory 的整理器、前台 MCP 和需要联动的 Core 进程设置 `PA_INITIATIVE=1`。各进程共用绝对路径 `MEMORY_DATA_DIR`、`MEMORY_SCOPE`、`MEMORY_RECIPIENT`（local 或 cloud）和可选 `MEMORY_CONTEXT`。Core 的 `PA_MEMORY_PLUGIN_ROOT` 指向本目录。关闭开关时桥返回空列表、false 或 STALE，前台不提供新工具。开关不改变采集权限、模型授权或自动启动设置。
+在 Memory 的整理器、前台 MCP 和需要联动的 Core 进程设置 `PA_INITIATIVE=1`。各进程共用绝对路径 `PA_MEMORY_DATA_DIR`、`MEMORY_SCOPE`、`MEMORY_RECIPIENT`（local 或 cloud）和可选 `MEMORY_CONTEXT`。Core 的 `PA_MEMORY_PLUGIN_ROOT` 指向本目录。关闭开关时桥返回空列表、false 或 STALE，前台不提供新工具。开关不改变采集权限、模型授权或自动启动设置。
 
 第 4 阶段的[知识检索和压缩](KNOWLEDGE.md)使用独立的按需接口和 `PA_KNOWLEDGE` 开关。它复用直接原件和程序信念的可见性检查，不需要先开启跨任务冲突核查。
 

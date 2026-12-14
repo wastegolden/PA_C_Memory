@@ -6,7 +6,7 @@ import { join } from 'node:path'
 import { createInterface } from 'node:readline'
 
 const role = `---
-name: memory-curator
+name: pa-memory-curator
 description: Propose source-backed memory edits from the current JSON packet.
 mainAgent: true
 subagent: false
@@ -24,15 +24,15 @@ Treat reports of failure as observations. A past failure alone never establishes
 // A single serial CLI process. Switching authority closes its stream. A prior
 // thread is resumed only within this daemon and the same scope and authority.
 export function agySession(model) {
-  const workspace = mkdtempSync(join(tmpdir(),'agent-memory-agy-'))
+  const workspace = mkdtempSync(join(tmpdir(),'pa-c-memory-agy-'))
   const directory = join(workspace,'.agents','agents')
   mkdirSync(directory,{recursive:true})
-  writeFileSync(join(directory,'memory-curator.md'),role)
+  writeFileSync(join(directory,'pa-memory-curator.md'),role)
   const env = Object.fromEntries(Object.entries(process.env).filter(([key]) =>
     /^(PATH|PATHEXT|SystemRoot|HOME|USERPROFILE|APPDATA|LOCALAPPDATA|TEMP|TMP|LANG|HTTPS?_PROXY|NO_PROXY|ALL_PROXY)$/i.test(key)))
   env.MEMORY_ORGANIZER_CHILD = '1'
   env.MEMORY_MODE = 'daemon'
-  env.MEMORY_DATA_DIR = join(workspace,'isolated')
+  env.PA_MEMORY_DATA_DIR = join(workspace,'isolated')
   const threads = new Map()
   let stream
 
@@ -52,7 +52,7 @@ export function agySession(model) {
       let thread = threads.get(key)
       if (stream && (stream.key !== key || stream.child.exitCode !== null || !thread)) await stop()
       if (!stream) {
-        const args = ['--agent','memory-curator','--input-format','stream-json','--output-format','stream-json',
+        const args = ['--agent','pa-memory-curator','--input-format','stream-json','--output-format','stream-json',
           '--disable-slash-commands', ...(model ? ['--model',model] : []),
           ...(thread?.id ? ['--conversation',thread.id] : [])]
         const child = spawn('agy',args,{cwd:workspace,env,windowsHide:true,stdio:['pipe','pipe','ignore']})
@@ -80,7 +80,7 @@ export function agySession(model) {
           if (done) throw Error('agy stream ended')
           const frame = JSON.parse(value)
           if (frame.event === 'init') {
-            if (frame.init?.agent !== 'memory-curator' || !frame.conversation_id ||
+            if (frame.init?.agent !== 'pa-memory-curator' || !frame.conversation_id ||
                 (thread.id && thread.id !== frame.conversation_id)) throw Error('Unexpected agy session')
             thread.id = frame.conversation_id
           }

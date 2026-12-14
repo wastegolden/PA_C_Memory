@@ -18,7 +18,7 @@ import { onExit, sandbox, stdioClient } from './helpers/host-process.mjs'
 const scope = 'release', consumerId = 'child', request = {scope,consumerId,destination:LOCAL}
 const source = {scope,sourceSessionId:'root',authorRole:'owner'}
 const meta = {'antigravity.google/conversation_id':consumerId,'antigravity.google/root_conversation_id':'root',
-  'antigravity.google/agent_name':'memory-organizer'}
+  'antigravity.google/agent_name':'pa-memory-organizer'}
 
 test('full UTF-8 MCP frames paginate without loss, surviving server restart and refusing an early acknowledgement', async t => {
   const {dir,env} = sandbox(t)

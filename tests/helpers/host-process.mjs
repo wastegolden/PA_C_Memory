@@ -15,7 +15,7 @@ export function onExit(t, cleanup) {
 }
 
 export function sandbox(t) {
-  const dir = mkdtempSync(join(tmpdir(), 'agent-memory-e2e-'))
+  const dir = mkdtempSync(join(tmpdir(), 'pa-c-memory-e2e-'))
   const callbacks = []
   cleanups.set(t, callbacks)
   t.after(async () => {
@@ -23,8 +23,8 @@ export function sandbox(t) {
     rmSync(dir, { recursive: true, force: true, maxRetries: 5 })
   })
   const env = Object.fromEntries(Object.entries(process.env).filter(([name]) =>
-    !/^(PA_INITIATIVE|PA_BELIEF|PA_CROSS_TASK|PA_KNOWLEDGE|PA_EVIDENCE_PROBE|MEMORY_|AGENT_MEMORY_|PLUGIN_|GEMINI_API_KEY$|OPENAI_API_KEY$|NODE_OPTIONS$)/i.test(name)))
-  return { dir, env: { ...env, PLUGIN_ROOT: root, PLUGIN_DATA: dir, MEMORY_DATA_DIR: dir, MEMORY_RECIPIENT:'local' } }
+    !/^(PA_MEMORY_|PA_INITIATIVE|PA_BELIEF|PA_CROSS_TASK|PA_KNOWLEDGE|PA_EVIDENCE_PROBE|MEMORY_|AGENT_MEMORY_|PLUGIN_|GEMINI_API_KEY$|OPENAI_API_KEY$|NODE_OPTIONS$)/i.test(name)))
+  return { dir, env: { ...env, PLUGIN_ROOT: root, PLUGIN_DATA: dir, PA_MEMORY_DATA_DIR: dir, MEMORY_RECIPIENT:'local' } }
 }
 
 export async function runScript(script, args, env, input = '') {

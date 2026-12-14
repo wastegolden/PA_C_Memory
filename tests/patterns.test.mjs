@@ -360,7 +360,7 @@ test('part groups bind the issuing database and recipient even if the same facts
 test('part groups cannot be replayed against a second database copied with its entire registry',t=>{
   const {db,env,issue,read}=clauses(t)
   const {ticket}=issue()
-  const copy={...env,MEMORY_DATA_DIR:sandbox(t).dir}
+  const copy={...env,PA_MEMORY_DATA_DIR:sandbox(t).dir}
   db.prepare('VACUUM INTO ?').run(settings(copy).databaseFile)
   assert.equal(checkPatternParts(copy,ticket).status,'STALE')
   assert.equal(read(ticket).status,'OK')

@@ -130,7 +130,7 @@ test('stdio reports bind an authenticated session to a live procedure and expose
   rebind.run('other', 'root')
   assert.deepEqual(await report(v1, {status: 'ok'}), {status: 'INVALID_HANDLE'})
   rebind.run(scope, 'root')
-  assert.deepEqual(await report(v1, {status: 'ok'}, {...owner, 'antigravity.google/agent_name': 'memory-organizer'}),
+  assert.deepEqual(await report(v1, {status: 'ok'}, {...owner, 'antigravity.google/agent_name': 'pa-memory-organizer'}),
     {status: 'FORBIDDEN'})
   for (const args of [{status: 'ok', failedStep: 1}, {status: 'unknown'}, {status: 'failed', failedStep: 4},
     {status: 'failed', failedStep: 0}, {status: 'failed', failedStep: 1.5}, {status: 'failed', outwardDone: 1},

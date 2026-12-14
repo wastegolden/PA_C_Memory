@@ -17,7 +17,7 @@ const identity = { scope, sessionId: 'reader', context: 'test' }
 const consumer = 'organizer-one'
 
 function fixture(t, options = {}) {
-  const dir = mkdtempSync(join(tmpdir(), 'agent-memory-'))
+  const dir = mkdtempSync(join(tmpdir(), 'pa-c-memory-'))
   const file = join(dir, 'memory.sqlite')
   const db = openDatabase(file, { busyTimeout: 100 })
   t.after(() => {
