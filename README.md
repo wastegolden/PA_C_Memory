@@ -1,4 +1,8 @@
-# Agent Memory
+# PA Core Memory
+
+这是 Personal Agent 的记忆组件，仓库名为 `PA_C_Memory`。本线维护与 Core 的联动，包括空闲复查、信念修订和跨任务核查。固定环境请使用 [Agent Memory](https://github.com/wastegolden/Agent_Memory)。两条线从 `97fe3da` 分出，各自独立发布。
+
+插件 ID 仍为 `agent-memory`。同一宿主配置只加载一个版本。两条线使用相同的默认数据路径，分别运行时请为各自的 Hook、MCP 和整理器设置不同的绝对路径 `MEMORY_DATA_DIR`，避免共用写入中的数据库。
 
 Antigravity CLI / App 的本地记忆插件。短期事项按 ID 读取，事实与程序按范围检索。Node.js 24+ 即可运行。
 
